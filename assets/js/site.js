@@ -1,4 +1,4 @@
-/* site.js: menu, theme, motion and sound buttons, pop-ups, and loading the 3D guide once the page is ready. */
+/* site.js: menu, light/dark button, pop-ups, and loading the 3D guide once the page is ready. */
 (function () {
   'use strict';
   var THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js';
@@ -10,23 +10,18 @@
   var guide = function (name, value) { if (window.guide) window.guide[name](value); };
   var press = function (b, on) { if (b) b.setAttribute('aria-pressed', String(on)); };
 
-  /* ---------- theme, motion, sound ---------- */
-  var dark = $('#t-dark'), motion = $('#t-motion'), sound = $('#t-sound');
+  /* ---------- light/dark, and the system's reduced-motion setting ---------- */
+  var dark = $('.theme-btn');
   function setTheme(t) { root.setAttribute('data-theme', t); press(dark, t === 'dark'); guide('theme'); }
   function setMotion(on) {
     var y = window.scrollY + innerHeight / 2, here = null;
     all('main section').forEach(function (s) { if (s.offsetTop <= y) here = s; });
-    root.classList.toggle('still', !on); press(motion, on); guide('motion', on);
+    root.classList.toggle('still', !on); guide('motion', on);
     if (here) here.scrollIntoView({ behavior: 'instant', block: 'start' }); // page height changed: stay in this section
   }
   press(dark, root.getAttribute('data-theme') === 'dark');
-  press(motion, !root.classList.contains('still'));
   if (dark) dark.onclick = function () { var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; save('theme', t); setTheme(t); };
-  if (motion) motion.onclick = function () { var on = root.classList.contains('still'); save('motion', on ? 'on' : 'off'); setMotion(on); };
-  if (sound) sound.onclick = function () {
-    var on = sound.getAttribute('aria-pressed') !== 'true';
-    press(sound, on); sound.textContent = on ? 'Sound on' : 'Sound off'; guide('sound', on);
-  };
+  if (window.matchMedia) matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', function (e) { setMotion(!e.matches); });
   if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
     var kept = null; try { kept = localStorage.getItem('site-theme'); } catch (x) { /* private window */ }
     if (!kept) setTheme(e.matches ? 'dark' : 'light');
