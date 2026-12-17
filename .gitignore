@@ -45,3 +45,8 @@ build/
 
 # Claude AI assistant files (if any)
 .claude/
+# Studio throwaway files
+studio/
+
+# Python caches
+__pycache__/
