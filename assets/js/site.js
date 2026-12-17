@@ -4,6 +4,8 @@
   var THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js';
   var THREE_HASH = 'sha384-Lwojr+0fOVR25P8bdL6E0T2dv0q0ZT4Yy2Ia1dGOz6b5jLSzWZkdqlw0cKTQYKzT';
   var root = document.documentElement;
+  var TAG = document.currentScript && document.currentScript.src.split('?')[1]; // the page's version tag (tools/stamp.py), passed on to the guide files
+  TAG = TAG ? '?' + TAG : '';
   var $ = function (s) { return document.querySelector(s); };
   var all = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var save = function (k, v) { try { localStorage.setItem('site-' + k, v); } catch (e) { /* private window */ } };
@@ -89,8 +91,8 @@
   window.noGuide = noGuide;
   function startGuide() {
     script(THREE_URL, THREE_HASH)
-      .then(function () { return script('assets/js/guide-' + root.getAttribute('data-guide') + '.js'); })
-      .then(function () { return script('assets/js/guide.js'); })
+      .then(function () { return script('assets/js/guide-' + root.getAttribute('data-guide') + '.js' + TAG); })
+      .then(function () { return script('assets/js/guide.js' + TAG); })
       .then(function () { if (!window.guide) noGuide(); })
       .catch(noGuide);
   }

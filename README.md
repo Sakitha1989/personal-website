@@ -44,6 +44,7 @@ python tools/check_contrast.py   text contrast, light and dark
 python tools/check_weight.py     page weight and script size
 python tools/check_facts.py      figures, years and privacy against the fact sheet (studio/content.md, kept on the owner's machine)
 node tools/check_guide.js        the guide and the page agree
+python tools/stamp.py            run after any css or js change: new version tag, so browsers fetch the new files (--check only reports)
 ```
 
 To look at the page, serve the folder (`python -m http.server`); opened as a file it may not load everything.
