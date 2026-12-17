@@ -58,6 +58,11 @@ img { max-width: 100%; height: auto; }
 .site-nav a:hover { background: var(--line); }
 .site-nav a[aria-current] { background: var(--btn); color: var(--btn-ink); }
 .btn.menu-btn { display: none; }
+.theme-btn { display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 99px; background: transparent; color: var(--ink); cursor: pointer; }
+.js .theme-btn { display: grid; }
+.theme-btn:hover { background: var(--line); }
+.theme-btn .sun, [data-theme="dark"] .theme-btn .moon { display: none; }
+[data-theme="dark"] .theme-btn .sun { display: block; }
 
 /* ---------- buttons ---------- */
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -127,13 +132,6 @@ html.guide:not(.still) .walk .col { position: sticky; top: 0; min-height: 100vh;
 .skills dd { margin: 0; }
 
 /* ---------- controls and pop-up ---------- */
-.tools { position: fixed; z-index: 6; right: 16px; bottom: 14px; display: none; gap: 4px; padding: 5px; border-radius: 99px; background: #171c27; color: #fff; box-shadow: 0 10px 30px #0005; }
-html.js .tools { display: flex; }
-.tools button { all: unset; box-sizing: border-box; display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 99px; font: 500 15px var(--text); white-space: nowrap; cursor: pointer; }
-.tools button:hover { background: #ffffff1c; }
-.tools button[aria-pressed="true"] { background: #fff; color: #171c27; }
-.tools button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-html:not(.guide) .tools .needs-guide { display: none; }
 
 dialog { width: min(540px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 28px; background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px #0007; overflow: auto; }
 dialog::backdrop { background: #0b101a8c; }
@@ -155,7 +153,7 @@ html:not(.still) dialog.closing::backdrop { animation: dim .24s reverse forwards
 
 /* ---------- narrower windows: links move into a menu ---------- */
 @media (max-width: 1099px) {
-  .js .btn.menu-btn { display: inline-flex; min-height: 44px; padding: 0 18px; font-size: 15px; }
+  .js .btn.menu-btn { order: 1; display: inline-flex; min-height: 44px; padding: 0 18px; font-size: 15px; }
   .js .site-nav { display: none; position: absolute; right: var(--edge); top: 60px; padding: 10px; border-radius: 22px; background: var(--panel); box-shadow: 0 14px 36px #00000033; }
   .js .site-nav.open { display: block; }
   .js .site-nav ul { display: grid; }
@@ -163,6 +161,7 @@ html:not(.still) dialog.closing::backdrop { animation: dim .24s reverse forwards
   html:not(.js) .site-header { position: static; flex-wrap: wrap; }
   html:not(.js) .site-nav ul { flex-wrap: wrap; }
 }
+@media (max-width: 359px) { .site-header__name { font-size: 15px; } .site-header { gap: 2px; } }
 @media (max-width: 1199px) { .cards--two { grid-template-columns: 1fr; } }
 
 /* ---------- phones: guide on top, text in panels below ---------- */
@@ -177,11 +176,10 @@ html:not(.still) dialog.closing::backdrop { animation: dim .24s reverse forwards
   .sheet { padding: 18px; gap: 8px; }
   .steps li { font-size: 15px; padding-block: 5px; line-height: 1.3; }
   html.guide:not(.still) .home .walk { min-height: 320vh; padding: 0 14px; }
-  html.guide:not(.still) .walk .col { align-content: end; padding-bottom: 76px; }
+  html.guide:not(.still) .walk .col { align-content: end; padding-bottom: 20px; }
   .about { grid-template-columns: 1fr; }
   .skills div { grid-template-columns: 1fr; gap: 0; }
   .guide-still { position: static; display: block; height: 42svh; margin: 0 auto 18px; }
-  .tools { right: auto; left: 50%; transform: translateX(-50%); bottom: 10px; }
   .bar-label { font-size: 13px; }
   #say { z-index: 0; } /* panels slide over the bubble */
 }
@@ -191,7 +189,7 @@ html:not(.still) dialog.closing::backdrop { animation: dim .24s reverse forwards
   html.still .btn, html.still .card { transition: none; }
 }
 @media print {
-  #stage, #say, .bar-label, .tools, .site-header { display: none !important; }
+  #stage, #say, .bar-label, .site-header { display: none !important; }
   .home section { min-height: 0 !important; margin: 0 !important; padding: 12px 0 !important; }
   .col { width: 100% !important; position: static !important; min-height: 0 !important; }
 }

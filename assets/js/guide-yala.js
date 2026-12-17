@@ -1,5 +1,5 @@
 /* guide-yala.js: everything that belongs to Yala, the hiking leopard: the body and its poses, what is said,
-   the scenery along the trail and the footsteps. guide.js supplies the tools (h), the world and the scrolling.
+   the scenery along the trail. guide.js supplies the tools (h), the world and the scrolling.
    Another guide is another file like this one, its colours in site.css, and its name in data-guide on <html>. */
 window.SiteGuide=h=>{
 const{T,V,M,PI,sin,cos,abs,min,max,clamp,mix,mesh,grp,at,up,ball,lathe,drum,tube,tuft,ell,cap,smin,all,two,flat,rig,rbox,eye,eyeM,glint,makeHat,blink,set}=h;
@@ -73,6 +73,5 @@ return{
   about:[[.9,-3.2,pine(3.2)],[4.7,-2.2,fern(1.2,'leaf')]],
   contact:[[2.5,-1.7,pine(3.5)],[3.4,.1,fern(1.1)],[4.5,-1.2,rock(.45)]]},
  // what is passed on the walk between two stops
- between:i=>[[0,-4.5,pine(2.6+i%3*.6,i%2?'leaf2':'leaf')],[2.6,-5.8,pine(3.6-i%2*.5,i%2?'leaf':'leaf2')],[1.4,-2.6,i%2?rock(.4):fern(1)]],
- step(a){a.puff(500,.12,.022);a.tone(160,95,.09,'sine',.005)} // the sound of one footstep: a soft pad
+ between:i=>[[0,-4.5,pine(2.6+i%3*.6,i%2?'leaf2':'leaf')],[2.6,-5.8,pine(3.6-i%2*.5,i%2?'leaf':'leaf2')],[1.4,-2.6,i%2?rock(.4):fern(1)]]
 }};

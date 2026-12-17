@@ -67,6 +67,10 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
+  <button class="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+  </button>
 </header>
 
 <!-- Each section is one stop for the 3D guide (assets/js/guide.js finds them by id, so keep the ids). -->
@@ -266,11 +270,6 @@
 </section>
 </main>
 
-<div class="tools" role="group" aria-label="Page settings">
-  <button id="t-sound" class="needs-guide" type="button" aria-pressed="false">Sound off</button>
-  <button id="t-motion" class="needs-guide" type="button" aria-pressed="true">Motion</button>
-  <button id="t-dark" type="button" aria-pressed="false">Dark</button>
-</div>
 <dialog id="dlg" aria-labelledby="dlg-title"><div class="pop"></div></dialog>
 <script src="assets/js/site.js" defer></script>
 </body>

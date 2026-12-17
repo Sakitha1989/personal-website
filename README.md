@@ -14,10 +14,10 @@ index.html                 the home page: all words and links
 privacy.html, 404.html     privacy notice (wording fixed, not linked) and not-found page
 projects.html, research.html, *-project.html   old addresses, redirect to the home page
 assets/css/site.css        the look; light and dark colours are the two THEME blocks at the top
-assets/js/boot.js          runs first: theme, motion setting, can this browser show 3D
-assets/js/site.js          menu, buttons, pop-ups, and loading the guide after the page
-assets/js/guide.js         the 3D world: the path, the pieces, scrolling, sound
-assets/js/guide-<name>.js  the character: body, poses, lines, scenery, footsteps
+assets/js/boot.js          runs first: theme, reduced motion, can this browser show 3D
+assets/js/site.js          menu, light/dark button, pop-ups, and loading the guide after the page
+assets/js/guide.js         the 3D world: the path, the pieces, scrolling
+assets/js/guide-<name>.js  the character: body, poses, lines, scenery
 assets/images/             portrait, share image, favicons, still picture of the guide
 assets/documents/          resume and papers
 tools/                     checks
@@ -29,10 +29,10 @@ three.js 0.159 is loaded from jsDelivr with a fixed fingerprint. 0.160 drops the
 
 - `data-guide` on `<html>` names the character. `STOP` in `guide.js` has one stop per section id, in page order.
 - **Another guide** (a seasonal one, say) is a new `guide-<name>.js`, its colours in `site.css`, a still picture `assets/images/guide-<name>.webp`, and its name in `data-guide` and in the picture's address.
-- **Motion off** (the system's reduced-motion setting, or the Motion button): the guide stands at each stop and nothing moves.
+- **Motion off** (the system's reduced-motion setting): the guide stands at each stop and nothing moves.
 - **No 3D** (old device, data saver, or the library does not load): the still picture and the plain page.
 - **Slow device**: fewer pixels, then no shadows.
-- **Sound** is footsteps only, made in the browser and is off until the Sound button is pressed.
+- There is no sound.
 
 Cards are `<details>`; `site.js` opens them as pop-ups, and without scripts they open in place.
 

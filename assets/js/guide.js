@@ -217,15 +217,6 @@ function drift(t,cx){
     dum.updateMatrix();bits.setMatrixAt(i,dum.matrix)}
   bits.instanceMatrix.needsUpdate=true}
 
-/* ---------- sound: footsteps only, made in the browser, off until the Sound button is pressed ---------- */
-const snd={on:false,ac:null,last:0,
-  tone(f0,f1,dur,type='sine',vol=.2,when=0){if(!snd.on)return;const a=snd.ac,t=a.currentTime+when,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(snd.out);o.start(t);o.stop(t+dur+.02)},
-  puff(freq,dur,vol,type='lowpass'){if(!snd.on)return;const a=snd.ac,s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=snd.noise;f.type=type;f.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f).connect(g).connect(snd.out);s.start(t,Math.random());s.stop(t+dur)},
-  start(){const a=snd.ac=new(window.AudioContext||window.webkitAudioContext)();snd.out=a.createGain();snd.out.gain.value=1.4;
-    const lim=a.createDynamicsCompressor();lim.threshold.value=-10;lim.ratio.value=8;snd.out.connect(lim).connect(a.destination);snd.end=lim;
-    snd.noise=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const d=snd.noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;},
-  set(on){if(on===snd.on)return;snd.on=on;if(on&&!snd.ac)snd.start();if(!snd.ac)return;on?snd.ac.resume():snd.ac.suspend();if(on)G.step(snd)}}; // one step, to show it is on
-document.addEventListener('visibilitychange',()=>{if(snd.ac&&snd.on)document.hidden?snd.ac.suspend():snd.ac.resume()});
 
 /* ---------- every frame ---------- */
 const C=G.body();scene.add(C.g);
@@ -243,7 +234,7 @@ function frame(now){
   const px=x;if(!live&&to!==x)still=0;x=live?mix(x,to,damp(4.5,dt)):to;
   const v=live?(x-px)/dt:0,sp=abs(v);if(sp>.35)face=v>0?1:-1;
   walk=mix(walk,live?ss(.25,1.6,sp):0,k(9));
-  const dist=live?min(abs(W(x)-W(px)),9*dt):0,ph=phase;phase+=min(dist*2.6,17*dt);
+  const dist=live?min(abs(W(x)-W(px)),9*dt):0;phase+=min(dist*2.6,17*dt);
   const s=x<72?ids[clamp(Math.round(x/16),0,4)]:x<109?'journey':x<126?'about':'contact';
   yaw=mix(yaw,mix(C.yaw[s],face*1.35,walk),k(6));
   if(ui.hop){if(live)hopT=0;ui.hop=0}hopT+=dt;
@@ -255,8 +246,6 @@ function frame(now){
   open=mix(open,cargo.some(c=>c.e>.002&&c.e<.55)?1:0,k(10));
   C.update({t,dt,live,s,walk,phase,run,sp,dist,hopT,hy,hx,wind,open,k,br:live?sin(t*1.8):0});
   const hat=ss(J+10.6,J+12.2,x);C.hat.scale.setScalar(max(hat*(1+.4*sin(hat*PI)),.001));cap2.scale.setScalar(max(1-hat,.001));
-  // one footstep each time a foot lands
-  if(walk>.4&&Math.floor(phase/PI)!==Math.floor(ph/PI)&&now-snd.last>300){snd.last=now;G.step(snd)} // a run is not a drum roll
   // camera
   const far=small()?max(21,11.5/cam.aspect):max(13.4,20/cam.aspect),cx=W(x)+(small()?.9:1);
   cam.position.set(cx+(live?mouse.x*.35:0),2.5,far);cam.lookAt(cx,1.95,0);
@@ -286,7 +275,7 @@ function frame(now){
   tags.forEach((g,i)=>{const o=ss(.9,1,cargo[0].e)*ss(27,21,x);g.style.opacity=o;if(o){const[a,b]=proj(V(cargo[0].home.x+(i-1.8)*.57,bars[i].scale.y+.62,-1.1));g.style.transform=`translate(${Math.min(a-g.offsetWidth/2,innerWidth-g.offsetWidth-6)}px,${b-28}px)`}});
   lis.forEach((l,i)=>l.classList.toggle('on',live&&x>=marks[i]-1.2&&(i===4||x<marks[i+1]-1.2)&&x>J-6&&x<112));
 }
-window.guide={theme,motion(on){ui.motion=on;still=0;born=1},sound:snd.set,hop(){ui.hop=1;still=0},look(on){ui.look=on;still=0}};
+window.guide={theme,motion(on){ui.motion=on;still=0;born=1},hop(){ui.hop=1;still=0},look(on){ui.look=on;still=0}};
 gl.domElement.addEventListener('webglcontextlost',()=>window.noGuide&&window.noGuide());
 theme();fade(1);requestAnimationFrame(frame);
 })();
