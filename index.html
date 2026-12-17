@@ -1,412 +1,277 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-guide="yala">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sakitha Ariyarathne - Research Portfolio</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicons/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicons/favicon-16x16.png">
-    <link rel="icon" href="assets/images/favicons/favicon.ico">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakitha Ariyarathne, PhD · Lead Data Scientist</title>
+<meta name="description" content="Sakitha Ariyarathne, PhD, Lead Data Scientist at BHG Financial in Dallas. I build optimization, machine learning and AI systems that help businesses make better decisions.">
+<link rel="canonical" href="https://sakitha1989.github.io/personal-website/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sakitha1989.github.io/personal-website/">
+<meta property="og:title" content="Sakitha Ariyarathne, PhD · Lead Data Scientist">
+<meta property="og:description" content="I build optimization, machine learning and AI systems that help businesses make better decisions.">
+<meta property="og:image" content="https://sakitha1989.github.io/personal-website/assets/images/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sakitha Ariyarathne, PhD · Lead Data Scientist">
+<meta name="twitter:description" content="I build optimization, machine learning and AI systems that help businesses make better decisions.">
+<meta name="twitter:image" content="https://sakitha1989.github.io/personal-website/assets/images/social-card.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicons/favicon-16x16.png">
+<link rel="icon" href="assets/images/favicons/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&amp;family=Red+Hat+Text:wght@400;500;700&amp;display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Sakitha Ariyarathne",
+  "honorificSuffix": "PhD",
+  "jobTitle": "Lead Data Scientist",
+  "url": "https://sakitha1989.github.io/personal-website/",
+  "image": "https://sakitha1989.github.io/personal-website/assets/images/Profile_pic.png",
+  "worksFor": {"@type": "Organization", "name": "BHG Financial"},
+  "alumniOf": [
+    {"@type": "CollegeOrUniversity", "name": "Southern Methodist University"},
+    {"@type": "CollegeOrUniversity", "name": "Sam Houston State University"},
+    {"@type": "CollegeOrUniversity", "name": "University of Peradeniya"}
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/sakitha89",
+    "https://scholar.google.com/citations?hl=en&user=qptbYQIAAAAJ"
+  ]
+}
+</script>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/boot.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="say" aria-hidden="true"></div>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#">Sakitha Ariyarathne</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house-fill me-1"></i>Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="research.html"><i class="bi bi-journal-text me-1"></i>Research</a></li>
-                    <li class="nav-item"><a class="nav-link" href="projects.html"><i class="bi bi-code-square me-1"></i>Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#resume"><i class="bi bi-file-earmark-text me-1"></i>Resume</a></li>
-                </ul>
-            </div>
+<header class="site-header">
+  <a class="site-header__name" href="#hero">Sakitha Ariyarathne</a>
+  <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="site-nav" id="nav" aria-label="Sections">
+    <ul>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Each section is one stop for the 3D guide (assets/js/guide.js finds them by id, so keep the ids). -->
+<main id="main" class="home" tabindex="-1">
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <img class="guide-still" src="assets/images/guide-yala.webp" width="760" height="900" loading="lazy" decoding="async" alt="Yala, a small cartoon leopard with a hiking backpack, waving">
+  <div class="col">
+    <h1 id="hero-title">Sakitha Ariyarathne, PhD</h1>
+    <p class="role">Lead Data Scientist · BHG Financial · Dallas</p>
+    <p>I build optimization, machine learning and AI systems that help businesses make better decisions.</p>
+    <div class="row"><a class="btn" href="#work">See the work</a><a class="btn btn--alt" href="assets/documents/Sakitha_Resume.pdf">Resume</a></div>
+  </div>
+</section>
+
+<section id="impact" aria-labelledby="impact-title">
+  <div class="col">
+    <h2 id="impact-title">Measured in business terms</h2>
+    <dl class="metrics">
+      <div><dt>$5M</dt><dd>estimated impact per year from the lead routing score models</dd></div>
+      <div><dt>+4%</dt><dd>lead conversion from a model that ranks leads better</dd></div>
+      <div><dt>Hours</dt><dd>to build a model, down from months</dd></div>
+      <div><dt>Seconds</dt><dd>to create a loan block, down from days</dd></div>
+      <div><dt>Real time</dt><dd>lead routing that adjusts itself, once done by hand</dd></div>
+    </dl>
+    <p class="mute">A few highlights from my work at BHG Financial, not the full list.</p>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-title">
+  <div class="col">
+    <h2 id="work-title">Models that run the business</h2>
+    <p>These are the highlights. I have worked on other projects as well.</p>
+    <div class="cards cards--two">
+      <details class="card" id="lead-routing-score">
+        <summary><h3>Lead Routing Score</h3><span>Two models that score every lead as it comes in.</span><em>Estimated $5M impact per year</em></summary>
+        <div class="card__more">
+          <p>Two models, both run at the lead stage. A logistic regression predicts how likely a lead is to fund, and a linear regression predicts the margin at funding. Together they give the routing score, which feeds the Lead Routing Optimization model.</p>
+          <ul class="chips" aria-label="Methods"><li>Logistic regression</li><li>Linear regression</li></ul>
         </div>
-    </nav>
-
-    <header id="home" class="hero-section">
-        <div class="hero-background"></div>
-        <div class="hero-content">
-            <div class="container-fluid">
-                <div class="row align-items-center">
-                    <div class="col-lg-6 text-white">
-                        <div class="hero-text-content">
-                            <div class="profile-image mb-3">
-                                <img src="assets/images/Profile_pic.png" alt="Sakitha Ariyarathne" class="profile-pic">
-                            </div>
-                            <h1 class="display-3 fw-bold mb-2">Sakitha Ariyarathne</h1>
-                            <p class="lead fs-4 mb-2">Data Scientist</p>
-                            <p class="fs-5 mb-1">Solving complex business challenges through cutting-edge analytics and optimization</p>
-                            <div class="hero-cta">
-                                <a href="#bio" class="btn btn-light btn-lg me-3">
-                                    <i class="bi bi-person-badge me-2"></i>About Me
-                                </a>
-                                <a href="research.html" class="btn btn-outline-light btn-lg">
-                                    <i class="bi bi-journal-text me-2"></i>Research
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="hero-highlights-modern">
-                            <div class="highlight-card">
-                                <div class="highlight-icon">
-                                    <i class="bi bi-mortarboard-fill"></i>
-                                </div>
-                                <h3>PhD Operations Research | MS Statistics</h3>
-                                <p>Statistical modeling & optimization algorithms for business problems</p>
-                            </div>
-                            <div class="highlight-card">
-                                <div class="highlight-icon">
-                                    <i class="bi bi-code-slash"></i>
-                                </div>
-                                <h3>Programming, Optimization & Mathematical Modeling</h3>
-                                <p>Full-stack expertise: Python/R/SQL to enterprise solvers (CPLEX/Gurobi)</p>
-                            </div>
-                            <div class="highlight-card">
-                                <div class="highlight-icon">
-                                    <i class="bi bi-building"></i>
-                                </div>
-                                <h3>Financial Services Optimization</h3>
-                                <p>Loan portfolios, risk modeling & revenue systems in fintech</p>
-                            </div>
-                            <div class="highlight-card">
-                                <div class="highlight-icon">
-                                    <i class="bi bi-lightning-charge-fill"></i>
-                                </div>
-                                <h3>Process Innovation</h3>
-                                <p>Automation solutions cutting hours to minutes</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </details>
+      <details class="card" id="lead-routing-optimization">
+        <summary><h3>Lead Routing Optimization</h3><span>Routes leads in real time and adjusts itself.</span><em>From manual to real time</em></summary>
+        <div class="card__more">
+          <p>An automated routing system that adjusts in real time. It watches the pace of arriving leads and anticipates what is likely to arrive later. This used to be a manual process: someone made adjustments after the fact, and margin was lost in the meantime. Now the system adjusts itself.</p>
+          <ul class="chips" aria-label="Methods"><li>Linear programming</li><li>Databricks</li></ul>
         </div>
-    </header>
-
-    <section id="bio" class="pt-3 pb-5">
-        <div class="container-fluid">
-            <div class="row align-items-center min-vh-75">
-                <div class="col-lg-6 pe-lg-5">
-                    <div class="bio-text-content">
-                        <h2 class="display-5 fw-bold mb-4">About Me</h2>
-                        <p class="lead fs-4 mb-4">
-                            Data Scientist specializing in optimization and statistical modeling, driven by a passion for building practical, data-driven solutions that solve complex business problems.
-                        </p>
-                        <p class="fs-5 mb-4">
-                            Currently working at <strong>BHG Financial</strong>, developing advanced optimization models and data analytics to support strategic decision-making and drive measurable impact. My professional journey bridges rigorous academic research and hands-on industry experience.
-                        </p>
-                        <p class="mb-5">
-                            From publishing peer-reviewed work to tackling real-world challenges like portfolio optimization, risk modeling, and custom analytical tools, I specialize in translating technical concepts into actionable insights.
-                        </p>
-                        <div class="bio-cta">
-                            <a href="research.html" class="btn btn-primary btn-lg me-3">
-                                <i class="bi bi-journal-text me-2"></i>View Research
-                            </a>
-                            <a href="assets/documents/Sakitha_Resume.pdf" class="btn btn-outline-primary btn-lg" download>
-                                <i class="bi bi-download me-2"></i>Download Resume
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6 ps-lg-5">
-                    <div class="bio-cards-grid">
-                        <div class="bio-card">
-                            <div class="bio-card-icon">
-                                <i class="bi bi-mortarboard"></i>
-                            </div>
-                            <h4>Education</h4>
-                            <ul class="bio-list">
-                                <li><strong>Ph.D. in Operations Research</strong><br>Southern Methodist University</li>
-                                <li><strong>Master's in Statistics</strong><br>Sam Houston State University</li>
-                                <li><strong>Bachelor's in Statistics and OR</strong><br>University of Peradeniya, Sri Lanka</li>
-                            </ul>
-                        </div>
-                        <div class="bio-card">
-                            <div class="bio-card-icon">
-                                <i class="bi bi-briefcase"></i>
-                            </div>
-                            <h4>Professional Focus</h4>
-                            <ul class="bio-list">
-                                <li>Data science and analytics at BHG Financial</li>
-                                <li>Machine learning and statistical modeling</li>
-                                <li>Custom analytical tools development</li>
-                                <li>Risk assessment and management</li>
-                            </ul>
-                        </div>
-                        <div class="bio-card">
-                            <div class="bio-card-icon">
-                                <i class="bi bi-lightbulb"></i>
-                            </div>
-                            <h4>Research Impact</h4>
-                            <ul class="bio-list">
-                                <li>Published in Applied Energy journal</li>
-                                <li>Renewable energy integration solutions</li>
-                                <li>Smart grid coordination frameworks</li>
-                                <li>Stochastic programming applications</li>
-                            </ul>
-                        </div>
-                        <div class="bio-card">
-                            <div class="bio-card-icon">
-                                <i class="bi bi-compass"></i>
-                            </div>
-                            <h4>Beyond Work</h4>
-                            <ul class="bio-list">
-                                <li>Hiking and outdoor exploration</li>
-                                <li>Cultural travel experiences</li>
-                                <li>Collecting travel memories</li>
-                                <li>Data analytics community</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </details>
+      <details class="card" id="loan-optimization-engine">
+        <summary><h3>Loan Optimization Engine</h3><span>Creates loan blocks to sell to banks and recommends a rate for each.</span><em>From days to seconds</em></summary>
+        <div class="card__more">
+          <p>Creates the loan blocks that are sold to banks and recommends a rate for each block. This used to be a manual process that took days. Now it takes seconds.</p>
+          <ul class="chips" aria-label="Methods"><li>MILP</li><li>Gurobi</li><li>R Shiny</li></ul>
         </div>
-    </section>
-
-    <section id="current-work" class="py-5">
-        <div class="container-fluid">
-            <div class="text-center mb-5">
-                <h2 class="display-5 fw-bold mb-3">Current Work at BHG Financial</h2>
-                <p class="lead fs-4">Building data-driven solutions that deliver measurable business impact</p>
-            </div>
-            
-            <div class="row g-4">
-                <div class="col-lg-6">
-                    <div class="project-feature-card h-100">
-                        <div class="project-feature-icon">
-                            <i class="bi bi-graph-up"></i>
-                        </div>
-                        <div class="project-feature-content">
-                            <h3 class="mb-3">Optimization & Predictive Analytics</h3>
-                            <p class="lead mb-4">
-                                Building predictive models, optimization algorithms, and statistical frameworks to enhance strategic decision making. 
-                                Developing interactive Shiny applications and advanced analytical solutions that drive business value and operational efficiency.
-                            </p>
-                            <div class="tech-tags mb-4">
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">R</span>
-                                <span class="tech-tag">SQL</span>
-                                <span class="tech-tag">Databricks</span>
-                                <span class="tech-tag">CVXPY</span>
-                                <span class="tech-tag">CBC</span>
-                            </div>
-                            <div class="project-metrics">
-                                <div class="metric">
-                                    <span class="metric-value">6.5%</span>
-                                    <span class="metric-label">Revenue Boost</span>
-                                </div>
-                                <div class="metric">
-                                    <span class="metric-value">75%</span>
-                                    <span class="metric-label">Faster Solving</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="row g-3 h-100">
-                        <div class="col-12">
-                            <div class="project-mini-card">
-                                <div class="project-mini-icon">
-                                    <i class="bi bi-gear-fill"></i>
-                                </div>
-                                <div>
-                                    <h4>Loan Optimization Engine</h4>
-                                    <p>Mixed-integer programming with R Shiny interface for optimal loan blocks</p>
-                                    <span class="badge bg-success">75% faster solving</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="project-mini-card">
-                                <div class="project-mini-icon">
-                                    <i class="bi bi-people-fill"></i>
-                                </div>
-                                <div>
-                                    <h4>Customer Analytics & Routing</h4>
-                                    <p>Performance metrics and routing optimization for revenue maximization</p>
-                                    <span class="badge bg-success">6.5% revenue boost</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-12">
-                            <div class="project-mini-card">
-                                <div class="project-mini-icon">
-                                    <i class="bi bi-bank"></i>
-                                </div>
-                                <div>
-                                    <h4>Bank Profiling & Matching</h4>
-                                    <p>Real-time system for optimal bank partnerships and loan placement</p>
-                                    <span class="badge bg-success">60% efficiency gain</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="text-center mt-5">
-                <a href="projects.html" class="btn btn-primary btn-lg">
-                    <i class="bi bi-arrow-right me-2"></i>View All Industry Projects
-                </a>
-            </div>
+      </details>
+      <details class="card" id="lead-conversion-system">
+        <summary><h3>Lead Conversion Model</h3><span>Puts leads in a better order, from most to least likely to convert.</span><em>+4% lead conversion</em></summary>
+        <div class="card__more">
+          <p>An update to an existing model. It made the model more accurate at rank ordering leads, from most to least likely to convert, which led to a 4% increase in lead conversion.</p>
+          <ul class="chips" aria-label="Methods"><li>Logistic regression</li><li>Rank ordering</li></ul>
         </div>
-    </section>
-
-    <section id="expertise" class="py-5 bg-light">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="display-5 fw-bold mb-3">Professional Expertise</h2>
-                <p class="lead">Technical capabilities driving business results</p>
-            </div>
-            
-            <div class="row g-4">
-                <div class="col-lg-4">
-                    <div class="expertise-card text-center h-100">
-                        <div class="expertise-icon mb-3">
-                            <i class="bi bi-cpu-fill"></i>
-                        </div>
-                        <h4>Optimization & Modeling</h4>
-                        <p>Mixed-integer programming, stochastic optimization, and predictive modeling for complex business challenges</p>
-                        <div class="expertise-tags">
-                            <span class="tech-tag">CVXPY</span>
-                            <span class="tech-tag">CBC</span>
-                            <span class="tech-tag">XGBoost</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="expertise-card text-center h-100">
-                        <div class="expertise-icon mb-3">
-                            <i class="bi bi-graph-up-arrow"></i>
-                        </div>
-                        <h4>Data Analytics & Visualization</h4>
-                        <p>Interactive dashboards, real-time analytics, and business intelligence solutions using modern data stack</p>
-                        <div class="expertise-tags">
-                            <span class="tech-tag">R Shiny</span>
-                            <span class="tech-tag">SQL</span>
-                            <span class="tech-tag">Databricks</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="expertise-card text-center h-100">
-                        <div class="expertise-icon mb-3">
-                            <i class="bi bi-lightning-charge-fill"></i>
-                        </div>
-                        <h4>Machine Learning & AI</h4>
-                        <p>End-to-end ML pipelines, statistical modeling, and automated decision systems for operational efficiency</p>
-                        <div class="expertise-tags">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">R</span>
-                            <span class="tech-tag">Statistical Modeling</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      </details>
+      <details class="card" id="auto-modeling-tool">
+        <summary><h3>Auto Modeling Tool</h3><span>Builds models with an LLM making the calls a person would.</span><em>From months to hours</em></summary>
+        <div class="card__more">
+          <p>Building a model used to be a manual process, with months of going back and forth. I developed this tool from scratch to automate it. An LLM makes the same decisions a person would, guided by metrics such as R² and AUC.</p>
+          <ul class="chips" aria-label="Methods"><li>LLM</li><li>Python</li><li>R</li></ul>
         </div>
-    </section>
+      </details>
+    </div>
+  </div>
+</section>
 
-    <section id="academic-foundation" class="py-5">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="mb-3">Academic Foundation</h2>
-                <p class="lead">Research expertise in optimization and statistical methods</p>
-            </div>
-            
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="academic-summary-card">
-                        <div class="academic-header mb-4">
-                            <div class="degree-badge">PhD in Operations Research</div>
-                            <h3>Stochastic Market Clearing in Power Systems</h3>
-                            <p class="text-muted">Southern Methodist University • December 2022</p>
-                        </div>
-                        <div class="academic-content">
-                            <p class="mb-4">
-                                Developed advanced optimization and statistical methods for renewable energy integration, 
-                                with published research in Applied Energy journal and measurable improvements in forecasting accuracy.
-                            </p>
-                            
-                            <div class="row mb-4">
-                                <div class="col-md-4 text-center">
-                                    <div class="research-focus">
-                                        <i class="bi bi-wind"></i>
-                                        <span>Wind Forecasting</span>
-                                    </div>
-                                </div>
-                                <div class="col-md-4 text-center">
-                                    <div class="research-focus">
-                                        <i class="bi bi-currency-dollar"></i>
-                                        <span>Market Optimization</span>
-                                    </div>
-                                </div>
-                                <div class="col-md-4 text-center">
-                                    <div class="research-focus">
-                                        <i class="bi bi-diagram-3"></i>
-                                        <span>Grid Coordination</span>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="text-center">
-                                <a href="research.html" class="btn btn-outline-primary me-3">
-                                    <i class="bi bi-journal-text me-1"></i>View Research Details
-                                </a>
-                                <a href="projects.html#academic-research" class="btn btn-outline-secondary">
-                                    <i class="bi bi-mortarboard me-1"></i>Academic Projects
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<section id="research" aria-labelledby="research-title">
+  <div class="col">
+    <h2 id="research-title">Decisions under uncertainty</h2>
+    <p>Optimization for power grids that run on a lot of wind: forecasting it, pricing it, and coordinating the grid around it.</p>
+    <div class="cards">
+      <details class="card" id="wind-speed-modeling-and-forecasting">
+        <summary><h3>Wind Speed Modeling &amp; Forecasting</h3><span>Finds the break points in wind data, simulates each segment, and stitches them back together.</span><em>Applied Energy, 2022</em></summary>
+        <div class="card__more">
+          <p>Wind does not behave the same way all the time. This method identifies the break points in wind speed series from many sites, separates the series at those points, simulates each segment, and stitches the segments back together. The correlations between the series are kept all the way through.</p>
+          <ul class="chips" aria-label="Methods"><li>R</li><li>Vector autoregression</li><li>Block bootstrap</li></ul>
+          <div class="paper"><h3>Change Point Detection-Based Simulation of Nonstationary Sub-Hourly Wind Time Series</h3><p class="mute">Sakitha Ariyarathne, Harsha Gangammanavar, Raanju R. Sundararajan. Applied Energy, vol. 310, 2022</p><p class="links"><a href="https://doi.org/10.1016/j.apenergy.2021.118501">Published paper</a> <a href="assets/documents/research-papers/Ariyarathne_Gangammanavar_Sundarajan_ChangePoint_2021.pdf">Preprint (PDF)</a></p></div>
         </div>
-    </section>
-
-    <section id="resume" class="py-5">
-        <div class="container text-center">
-            <h2 class="mb-4"><i class="bi bi-file-earmark-pdf me-2"></i>Resume</h2>
-            <p class="lead mb-4">Download my complete academic and professional background</p>
-            <a href="assets/documents/Sakitha_Resume.pdf" class="btn btn-primary btn-lg" download>
-                <i class="bi bi-download me-2"></i>Download Resume
-            </a>
+      </details>
+      <details class="card" id="electricity-market-pricing">
+        <summary><h3>Electricity Market Pricing</h3><span>Prices that let generators recover costs in every scenario.</span><em>arXiv preprint, 2023</em></summary>
+        <div class="card__more">
+          <p>New market-clearing formulations and prices that let generators recover costs in every scenario while the market operator stays revenue adequate. They were tested on IEEE power system cases with renewable uncertainty.</p>
+          <ul class="chips" aria-label="Methods"><li>C++</li><li>CPLEX</li><li>Stochastic programming</li></ul>
+          <div class="paper"><h3>New Formulations and Pricing Mechanisms for Stochastic Electricity Market Clearing Problem</h3><p class="mute">Sakitha Ariyarathne, Harsha Gangammanavar. arXiv preprint arXiv:2305.05850, 2023</p><p class="links"><a href="https://arxiv.org/abs/2305.05850">arXiv</a> <a href="assets/documents/research-papers/2305.05850v1.pdf">PDF</a></p></div>
         </div>
-    </section>
-
-    <footer class="bg-dark text-white text-center py-4">
-        <div class="container">
-            <div class="social-links mb-3">
-                <a href="https://www.linkedin.com/in/sakitha89" class="social-link" target="_blank">
-                    <i class="bi bi-linkedin"></i>
-                    <span>LinkedIn</span>
-                </a>
-                <a href="https://github.com/Sakitha1989/Sakitha1989" class="social-link" target="_blank">
-                    <i class="bi bi-github"></i>
-                    <span>GitHub</span>
-                </a>
-                <a href="mailto:sakitha.shsu@gmail.com" class="social-link">
-                    <i class="bi bi-envelope"></i>
-                    <span>Email</span>
-                </a>
-                <a href="https://scholar.google.com/citations?hl=en&user=qptbYQIAAAAJ" class="social-link" target="_blank">
-                    <i class="bi bi-mortarboard"></i>
-                    <span>Scholar</span>
-                </a>
-            </div>
-            <p class="mb-0">&copy; 2025 Sakitha Ariyarathne. All Rights Reserved.</p>
+      </details>
+      <details class="card" id="smart-grid-coordination">
+        <summary><h3>Smart Grid Coordination</h3><span>Optimizes the entire system while each part keeps its data private.</span><em>Part of my dissertation, 2022</em></summary>
+        <div class="card__more">
+          <p>Optimizes the entire power system while protecting the privacy of each system in it. Transmission and distribution operators each solve their own problem, share only the information the others need, and settle on a Nash equilibrium.</p>
+          <ul class="chips" aria-label="Methods"><li>Julia</li><li>Game theory</li><li>Distributed optimization</li></ul>
         </div>
-    </footer>
+      </details>
+    </div>
+    <div class="paper" id="publications">
+      <h3>Ph.D. dissertation: Study of Stochastic Market Clearing Problems in Power Systems with High Renewable Integration</h3>
+      <p class="mute">Southern Methodist University, 2022. Advisor: Dr. Harsha Gangammanavar. It covers all three topics above.</p>
+      <p class="links"><a href="https://scholar.smu.edu/engineering_managment_etds/16">SMU Scholar</a> <a href="assets/documents/research-papers/Study%20Of%20Stochastic%20Market%20Clearing%20Problems%20In%20Power%20Systems%20Wit.pdf">PDF</a></p>
+    </div>
+  </div>
+</section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/script.js"></script>
+<section id="projects" aria-labelledby="projects-title">
+  <div class="col">
+    <h2 id="projects-title">Small tools I use every day</h2>
+    <p>Built in late 2026. Most are plain Python with no third-party packages, and several feed into Mini.</p>
+    <div class="cards cards--two">
+      <details class="card" id="mini">
+        <summary><h3>Mini</h3><span>A voice and text assistant that ties my small tools together.</span><em>Live since November 2026</em></summary>
+        <div class="card__more">
+          <p>A voice and text assistant that ties my small tools together. It has a wake word, speech in and out, a phone channel, background workers and a morning briefing.</p>
+          <ul class="chips" aria-label="Built with"><li>Python</li><li>Whisper</li></ul>
+        </div>
+      </details>
+      <details class="card" id="fpl-assistant">
+        <summary><h3>FPL Assistant</h3><span>Projected points, top picks and transfer advice.</span><em>Completed</em></summary>
+        <div class="card__more">
+          <p>A Fantasy Premier League helper that uses the public FPL API. It gives projected points, top picks, injuries, prices and transfer advice.</p>
+          <ul class="chips" aria-label="Built with"><li>Python</li></ul>
+        </div>
+      </details>
+      <details class="card" id="morning-briefing">
+        <summary><h3>Morning Briefing</h3><span>A short daily briefing, made to be spoken.</span><em>Completed</em></summary>
+        <div class="card__more">
+          <p>A short, speakable daily briefing: weather, the S&amp;P 500, and fantasy football news only when it matters.</p>
+          <ul class="chips" aria-label="Built with"><li>Python</li></ul>
+        </div>
+      </details>
+      <details class="card" id="day-recap">
+        <summary><h3>Day Recap</h3><span>A few plain sentences about what got done today.</span><em>Completed</em></summary>
+        <div class="card__more">
+          <p>Turns the assistant's task log into a few plain spoken sentences about what got done today.</p>
+          <ul class="chips" aria-label="Built with"><li>Python</li></ul>
+        </div>
+      </details>
+      <details class="card" id="pc-status">
+        <summary><h3>PC Status</h3><span>A PC health check you can listen to.</span><em>Completed</em></summary>
+        <div class="card__more">
+          <p>A speakable PC health check: free disk space, battery, memory, processor use and the biggest programs. It is built for Windows.</p>
+          <ul class="chips" aria-label="Built with"><li>Python</li><li>Windows</li></ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="journey" class="walk" aria-labelledby="journey-title">
+  <div class="col"><div class="sheet">
+    <h2 id="journey-title">From academia to industry</h2>
+    <ol class="steps">
+      <li><b>Before 2016</b><span>B.Sc. in Statistics and Operations Research, University of Peradeniya, Sri Lanka</span></li>
+      <li><b>2016–2018</b><span>M.Sc. in Statistics and Teaching Assistant, Sam Houston State University, Texas</span></li>
+      <li><b>2018–2022</b><span>Ph.D. in Operations Research and Research Assistant, Southern Methodist University, Dallas</span></li>
+      <li><b>2022</b><span>Summer Intern, BHG Financial: a pricing model that cut the time for pricing decisions by 50%</span></li>
+      <li><b>2022–now</b><span>BHG Financial, from Data Scientist to Lead Data Scientist</span></li>
+    </ol>
+  </div></div>
+</section>
+
+<section id="about" aria-labelledby="about-title">
+  <div class="col">
+    <h2 id="about-title">The search continues</h2>
+    <div class="about">
+      <img src="assets/images/Profile_pic.png" width="400" height="400" loading="lazy" decoding="async" alt="Portrait of Sakitha Ariyarathne">
+      <p>I hold a Ph.D. in Operations Research and a master's in Statistics. For eight years I have built optimization, statistical and machine learning models, first in academic research and now in industry.</p>
+    </div>
+    <dl class="skills">
+      <div><dt>Optimization</dt><dd>Linear, mixed-integer, dynamic, stochastic and robust optimization; portfolio optimization</dd></div>
+      <div><dt>Modeling</dt><dd>Machine learning, predictive models, statistical modeling, forecasting, simulation, risk modeling</dd></div>
+      <div><dt>Languages</dt><dd>Python, R, C++, SQL</dd></div>
+      <div><dt>Tools</dt><dd>CPLEX, Gurobi, CVXPY, CBC, XGBoost, Databricks, R Shiny</dd></div>
+    </dl>
+    <p>Away from work: Formula 1, soccer, hiking, travel, photography, AI and woodworking.</p>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-title">
+  <div class="col">
+    <h2 id="contact-title">Let's build something</h2>
+    <p><a href="mailto:sakitha.shsu@gmail.com">sakitha.shsu@gmail.com</a></p>
+    <div class="row">
+      <a class="btn" href="mailto:sakitha.shsu@gmail.com">Email me</a>
+      <a class="btn btn--alt" href="https://www.linkedin.com/in/sakitha89">LinkedIn</a>
+      <a class="btn btn--alt" href="https://github.com/Sakitha1989">GitHub</a>
+      <a class="btn btn--alt" href="https://scholar.google.com/citations?hl=en&amp;user=qptbYQIAAAAJ">Google Scholar</a>
+      <a class="btn btn--alt" href="assets/documents/Sakitha_Resume.pdf">Resume (PDF)</a>
+    </div>
+    <p class="mute">© 2026 Sakitha Ariyarathne · Dallas, Texas</p>
+  </div>
+</section>
+</main>
+
+<div class="tools" role="group" aria-label="Page settings">
+  <button id="t-sound" class="needs-guide" type="button" aria-pressed="false">Sound off</button>
+  <button id="t-motion" class="needs-guide" type="button" aria-pressed="true">Motion</button>
+  <button id="t-dark" type="button" aria-pressed="false">Dark</button>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-title"><div class="pop"></div></dialog>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>
