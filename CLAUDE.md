@@ -12,4 +12,5 @@ Sakitha Ariyarathne's personal website: one home page with a 3D guide that walks
 - Section ids in `index.html` and `STOP` in `guide.js` must match. Old addresses redirect to section ids, so keep those.
 - Text must work with the 3D missing and with motion off.
 - The first two lines of `README.md` (Purpose, Status) are read by the Studio tooling; keep them.
+- After any change in `assets/css` or `assets/js`, run `python tools/stamp.py`; without it, returning visitors get the new page with old files.
 - Run all checks before proposing a change.

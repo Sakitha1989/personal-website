@@ -1,5 +1,5 @@
 Purpose: Sakitha Ariyarathne's research portfolio website: data science work, academic research, publications and personal software projects, hosted on GitHub Pages.
-Status: Yala the leopard walks visitors through the page; seasonal guides may follow.
+Status: Podi the elephant walks visitors through the page; Yala the leopard and seasonal guides may follow.
 
 # Personal website
 
@@ -44,6 +44,7 @@ python tools/check_contrast.py   text contrast, light and dark
 python tools/check_weight.py     page weight and script size
 python tools/check_facts.py      figures, years and privacy against the fact sheet (studio/content.md, kept on the owner's machine)
 node tools/check_guide.js        the guide and the page agree
+python tools/stamp.py            run after any css or js change: new version tag, so browsers fetch the new files (--check only reports)
 ```
 
 To look at the page, serve the folder (`python -m http.server`); opened as a file it may not load everything.
