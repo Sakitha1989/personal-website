@@ -1,5 +1,5 @@
 Purpose: Sakitha Ariyarathne's research portfolio website: data science work, academic research, publications and personal software projects, hosted on GitHub Pages.
-Status: Podi the elephant walks visitors through the page; Yala the leopard and seasonal guides may follow.
+Status: Podda the elephant walks visitors through the page; Yala the leopard and seasonal guides may follow.
 
 # Personal website
 
