@@ -1,4 +1,4 @@
-/* guide-podi.js: everything that belongs to Podi, the little elephant: the body and its poses, what is said,
+/* guide-podda.js: everything that belongs to Podda, the little elephant: the body and its poses, what is said,
    the garden along the path. guide.js supplies the tools (h), the world and the scrolling.
    Another guide is another file like this one, its colours in site.css, and its name in data-guide on <html>. */
 window.SiteGuide=h=>{
@@ -40,7 +40,7 @@ function body(){
 const tall=()=>plant('deep','leaf',{n:26,h:2.1,w:.15,bend:.35,open:.55},.55,.95),low=(pot='acc',leaf='leaf2')=>plant(pot,leaf,{n:20,h:1.2,w:.18,bend:.65,open:.85},.42,.6),
  mid=(pot='pale',leaf='leaf')=>plant(pot,leaf,{n:20,h:1.5,w:.14,bend:.4,open:.6},.42,.7),stone=(r,m='deep')=>up(ball(r,m,0,0,0),r);
 return{
- lines:{hero:"Hi, I'm Podi. Scroll and I'll show you around.",impact:'A few of my favorites.',work:'Every lead finds its team. Pick a card.',research:'Hold on to your ears. This was the PhD.',
+ lines:{hero:"Hi, I'm Podda. Scroll and I'll show you around.",impact:'A few of my favorites.',work:'Every lead finds its team. Pick a card.',research:'Hold on to your ears. This was the PhD.',
   projects:'Straight from my basket. Pick one.',about:'Off duty. My favorite part.',contact:"That's the tour. Say hello!"},
  journey:['First, a degree in statistics.','Then a master\'s in Texas.','Do I look like a doctor?','A summer at BHG.','And I stayed.'],
  room:.35, // wider than Yala: the pieces stand a little further off
