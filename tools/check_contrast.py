@@ -1,6 +1,6 @@
 """Text contrast in both themes, from the colour tokens in assets/css/site.css.
 
-Text sits on the two wall colours, on the hero's backdrop shape and on panels; every pair must reach 4.5:1 (WCAG AA).
+Text sits on the two wall colours, on the hero's backdrop shape, on panels and on tinted tiles; every pair must reach 4.5:1 (WCAG AA).
 Run: python tools/check_contrast.py
 """
 import os
@@ -8,7 +8,7 @@ import re
 import sys
 
 CSS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "css", "site.css")
-PAIRS = [(t, b) for t in ("ink", "mute") for b in ("wall-a", "wall-b", "shape-a", "panel")] + [("btn-ink", "btn")]
+PAIRS = [(t, b) for t in ("ink", "mute") for b in ("wall-a", "wall-b", "shape-a", "panel", "tile")] + [("btn-ink", "btn")]
 
 
 def lum(h):
