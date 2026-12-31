@@ -1,5 +1,5 @@
 Purpose: Sakitha Ariyarathne's research portfolio website: data science work, academic research, publications and personal software projects, hosted on GitHub Pages.
-Status: Podda the elephant walks visitors through the page; Yala the leopard and seasonal guides may follow.
+Status: Trial of a soft clay look on this branch, not published; Podda the elephant still guides visitors.
 
 # Personal website
 
@@ -13,7 +13,7 @@ The live address is https://sakitha1989.github.io/personal-website/ (GitHub Page
 index.html                 the home page: all words and links
 privacy.html, 404.html     privacy notice (wording fixed, not linked) and not-found page
 projects.html, research.html, *-project.html   old addresses, redirect to the home page
-assets/css/site.css        the look; light and dark colours are the two THEME blocks at the top
+assets/css/site.css        the look (soft clay surfaces); light and dark colours are the two THEME blocks at the top
 assets/js/boot.js          runs first: theme, reduced motion, can this browser show 3D
 assets/js/site.js          menu, light/dark button, pop-ups, and loading the guide after the page
 assets/js/guide.js         the 3D world: the path, the pieces, scrolling

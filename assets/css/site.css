@@ -1,7 +1,9 @@
 /* site.css: the look of the whole site.
    Colours are the tokens in the two THEME blocks below; assets/js/guide.js reads the same tokens
    for the 3D scene, so a colour is changed in one place. Keep them 6-digit hex: tools/check_contrast.py
-   reads both blocks. Classes on <html> come from assets/js/boot.js:
+   reads both blocks. The soft clay look is one recipe (--clay, --clay-sm, --clay-btn, --well below):
+   a gentle drop shadow plus a lit top-left and shaded bottom-right edge; each theme sets its strength.
+   Classes on <html> come from assets/js/boot.js:
      js     scripts run
      guide  this browser can show the 3D guide (extra scroll room between sections)
      still  motion is off (system setting or the Motion button) */
@@ -10,7 +12,9 @@
 :root {
   color-scheme: light;
   --wall-a: #fcae9c; --wall-b: #eef2fa; --shape-a: #fdc9bc; --shape-b: #fca592;
-  --ink: #222b40; --mute: #3b4358; --panel: #ffffff; --btn: #2b3650; --btn-ink: #ffffff;
+  --ink: #222b40; --mute: #3b4358; --panel: #fffaf8; --btn: #2b3650; --btn-ink: #ffffff;
+  /* clay: nested tiles, shadow and highlight */
+  --tile: #fff0ec; --shade: #6e2f45; --shine: #ffffff; --drop: 24%; --dent: 13%; --gloss: 95%; --btn-gloss: 28%;
   /* 3D only */
   --acc: #f4775c; --deep: #34405a; --sup: #8a9cc0; --pale: #fdf7f4; --leaf: #3d7263; --leaf2: #71a088; --ele: #7c8cad; --ear: #f7a793;
 }
@@ -19,6 +23,8 @@
   color-scheme: dark;
   --wall-a: #2b3449; --wall-b: #1e2536; --shape-a: #a24c3b; --shape-b: #3a4663;
   --ink: #f5f7fc; --mute: #e6eaf4; --panel: #36415a; --btn: #fc9f8a; --btn-ink: #1c2334;
+  /* clay */
+  --tile: #404c69; --shade: #05080f; --shine: #ffffff; --drop: 48%; --dent: 32%; --gloss: 13%; --btn-gloss: 42%;
   /* 3D only */
   --acc: #fb8468; --deep: #53638a; --sup: #93a6cf; --pale: #e8ebf4; --leaf: #4f8c79; --leaf2: #7fb39a; --ele: #8e9ec1; --ear: #f79c87;
 }
@@ -30,6 +36,16 @@
   --head: "Red Hat Display", "Segoe UI", system-ui, sans-serif;
   --text: "Red Hat Text", "Segoe UI", system-ui, sans-serif;
   --edge: max(4vw, 16px);
+
+  /* clay */
+  --drop-c: color-mix(in srgb, var(--shade) var(--drop), transparent);
+  --dent-c: color-mix(in srgb, var(--shade) var(--dent), transparent);
+  --gloss-c: color-mix(in srgb, var(--shine) var(--gloss), transparent);
+  --clay: 8px 12px 26px var(--drop-c), inset -5px -6px 12px var(--dent-c), inset 4px 5px 10px var(--gloss-c);
+  --clay-up: 10px 18px 32px var(--drop-c), inset -5px -6px 12px var(--dent-c), inset 4px 5px 10px var(--gloss-c);
+  --clay-sm: 3px 5px 11px var(--drop-c), inset -3px -3px 6px var(--dent-c), inset 2px 3px 5px var(--gloss-c);
+  --clay-btn: 4px 7px 14px var(--drop-c), inset -3px -4px 8px color-mix(in srgb, var(--shade) 34%, transparent), inset 3px 4px 8px color-mix(in srgb, var(--shine) var(--btn-gloss), transparent);
+  --clay-in: inset 3px 4px 8px var(--dent-c), inset -2px -3px 6px var(--gloss-c);
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
@@ -47,7 +63,7 @@ img { max-width: 100%; height: auto; }
 ::selection { background: var(--btn); color: var(--btn-ink); }
 [hidden] { display: none !important; }
 
-.skip-link { position: fixed; z-index: 20; left: 12px; top: -80px; padding: 12px 18px; border-radius: 12px; background: var(--btn); color: var(--btn-ink); font-weight: 700; }
+.skip-link { position: fixed; z-index: 20; left: 12px; top: -80px; padding: 12px 18px; border-radius: 16px; background: var(--btn); color: var(--btn-ink); font-weight: 700; box-shadow: var(--clay-btn); }
 .skip-link:focus { top: 12px; }
 
 /* ---------- header and menu ---------- */
@@ -55,25 +71,26 @@ img { max-width: 100%; height: auto; }
 .site-header__name { margin-right: auto; padding: 10px 0; font: 800 18px var(--head); text-decoration: none; }
 .site-nav ul { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .site-nav a { display: block; padding: 10px 11px; border-radius: 99px; text-decoration: none; font-weight: 500; font-size: 15px; }
-.site-nav a:hover { background: var(--line); }
-.site-nav a[aria-current] { background: var(--btn); color: var(--btn-ink); }
+.site-nav a:hover { background: var(--panel); box-shadow: var(--clay-sm); }
+.site-nav a[aria-current] { background: var(--btn); color: var(--btn-ink); box-shadow: var(--clay-btn); }
 .btn.menu-btn { display: none; }
-.theme-btn { display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 99px; background: transparent; color: var(--ink); cursor: pointer; }
+.theme-btn { display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 99px; background: var(--panel); color: var(--ink); box-shadow: var(--clay-sm); cursor: pointer; }
 .js .theme-btn { display: grid; }
-.theme-btn:hover { background: var(--line); }
+.theme-btn:active { box-shadow: var(--clay-in); }
 .theme-btn .sun, [data-theme="dark"] .theme-btn .moon { display: none; }
 [data-theme="dark"] .theme-btn .sun { display: block; }
 
 /* ---------- buttons ---------- */
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
-.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--btn); border-radius: 99px; background: var(--btn); color: var(--btn-ink); font: 700 16px var(--text); text-decoration: none; cursor: pointer; transition: transform .2s; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 99px; background: var(--btn); color: var(--btn-ink); font: 700 16px var(--text); text-decoration: none; cursor: pointer; box-shadow: var(--clay-btn); transition: transform .2s, box-shadow .2s; }
 .btn:hover { transform: translateY(-2px); }
-.btn--alt { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn:active { transform: translateY(1px); box-shadow: inset 3px 4px 9px color-mix(in srgb, var(--shade) 40%, transparent); }
+.btn--alt { background: var(--panel); color: var(--ink); box-shadow: var(--clay-sm); }
 
 /* ---------- the 3D guide ---------- */
 #stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
 html:not(.guide) #stage { display: none; }
-#say { position: fixed; z-index: 2; left: 0; top: 0; width: max-content; max-width: 210px; padding: 10px 15px; border-radius: 18px; background: var(--panel); color: var(--ink); font-weight: 500; font-size: 15px; line-height: 1.35; box-shadow: 0 8px 22px #00000026; opacity: 0; pointer-events: none; }
+#say { position: fixed; z-index: 2; left: 0; top: 0; width: max-content; max-width: 210px; padding: 11px 16px; border-radius: 22px; background: var(--panel); color: var(--ink); font-weight: 500; font-size: 15px; line-height: 1.35; box-shadow: var(--clay-sm); opacity: 0; pointer-events: none; }
 #say::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 14px; height: 14px; margin-left: -7px; background: inherit; transform: rotate(45deg); border-radius: 3px; }
 .bar-label { position: fixed; z-index: 0; left: 0; top: 0; font: 800 16px var(--head); opacity: 0; pointer-events: none; }
 .guide-still { display: block; }
@@ -90,50 +107,52 @@ html.guide:not(.still) .home section { margin-bottom: 50vh; }
 .hero { position: relative; }
 .guide-still { position: absolute; right: 8vw; bottom: 8vh; width: auto; height: 72vh; }
 
-.metrics { margin: 0; display: grid; width: 100%; }
-.metrics div { display: grid; grid-template-columns: 9.4em 1fr; align-items: baseline; gap: 12px; padding: 9px 0; border-top: 2px solid var(--line); }
+.metrics { margin: 0; display: grid; gap: 12px; width: 100%; }
+.metrics div { display: grid; grid-template-columns: 9.4em 1fr; align-items: baseline; gap: 12px; padding: 11px 20px; border-radius: 22px; background: var(--panel); box-shadow: var(--clay-sm); }
 .metrics dt { font: 800 clamp(24px, 2.4vw, 32px)/1 var(--head); }
 .metrics dd { margin: 0; }
 
 /* Cards are <details>, so they work without scripts; site.js opens them as pop-ups instead. */
-.cards { display: grid; gap: 12px; width: 100%; }
+.cards { display: grid; gap: 16px; width: 100%; }
 .cards--two { grid-template-columns: 1fr 1fr; }
 .cards--two .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.card { border-radius: 20px; background: var(--panel); box-shadow: 0 8px 22px #0000001f; transition: transform .25s; scroll-margin-top: 80px; }
-.card > summary { display: grid; gap: 5px; align-content: start; height: 100%; padding: 16px 18px; border-radius: 20px; list-style: none; cursor: pointer; }
+.card { border-radius: 26px; background: var(--panel); box-shadow: var(--clay); transition: transform .25s, box-shadow .25s; scroll-margin-top: 80px; }
+.card > summary { display: grid; gap: 5px; align-content: start; height: 100%; padding: 18px 20px; border-radius: 26px; list-style: none; cursor: pointer; }
 .card > summary::-webkit-details-marker { display: none; }
 .card summary span { color: var(--mute); font-size: 15px; line-height: 1.4; }
 .card summary em { font: 700 15px var(--text); }
-.card:hover, .card:focus-within { transform: translateY(-4px); }
-.card__more { display: grid; gap: 12px; padding: 0 18px 18px; font-size: 16px; }
+.card:hover, .card:focus-within { transform: translateY(-4px); box-shadow: var(--clay-up); }
+.card:active { transform: translateY(0); box-shadow: var(--clay-sm); }
+.card__more { display: grid; gap: 12px; padding: 0 20px 20px; font-size: 16px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-.chips li { padding: 4px 13px; border-radius: 99px; border: 2px solid var(--line); font-size: 15px; font-weight: 500; }
+.chips li { padding: 5px 14px; border-radius: 99px; background: var(--tile); box-shadow: var(--clay-sm); font-size: 15px; font-weight: 500; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-weight: 700; }
 .links a { padding: 4px 0; }
 
-.paper { display: grid; gap: 5px; width: 100%; padding-top: 14px; border-top: 2px solid var(--line); }
+.paper { display: grid; gap: 5px; width: 100%; padding: 18px 20px; border-radius: 26px; background: var(--panel); box-shadow: var(--clay); }
+.card__more .paper, .pop .paper { background: var(--tile); box-shadow: var(--clay-in); border-radius: 20px; }
 .paper .mute { font-size: 15px; }
 
 /* journey: the panel stays put while the guide walks past five milestones */
-.sheet { display: grid; gap: 16px; width: 100%; padding: 26px 28px; border-radius: 26px; background: var(--panel); box-shadow: 0 14px 36px #00000026; }
+.sheet { display: grid; gap: 16px; width: 100%; padding: 26px 28px; border-radius: 34px; background: var(--panel); box-shadow: var(--clay); }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; }
-.steps li { display: grid; grid-template-columns: 6.6em 1fr; gap: 10px; padding: 9px 10px; margin-inline: -10px; border-radius: 12px; font-size: 16px; line-height: 1.4; transition: background .3s; }
-.steps li.on { background: var(--btn); color: var(--btn-ink); }
+.steps li { display: grid; grid-template-columns: 6.6em 1fr; gap: 10px; padding: 9px 10px; margin-inline: -10px; border-radius: 18px; font-size: 16px; line-height: 1.4; transition: background .3s; }
+.steps li.on { background: var(--btn); color: var(--btn-ink); box-shadow: var(--clay-btn); }
 .steps b { font-family: var(--head); }
 html.guide:not(.still) .walk { min-height: 300vh; padding-block: 0; align-content: start; }
 html.guide:not(.still) .walk .col { position: sticky; top: 0; min-height: 100vh; align-content: center; }
 
 .about { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
-.about img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; border: 5px solid var(--panel); }
-.skills { margin: 0; display: grid; gap: 8px; }
+.about img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; border: 5px solid var(--panel); box-shadow: 6px 10px 20px var(--drop-c); }
+.skills { margin: 0; display: grid; gap: 8px; width: 100%; padding: 20px 22px; border-radius: 26px; background: var(--panel); box-shadow: var(--clay); }
 .skills div { display: grid; grid-template-columns: 7.4em 1fr; gap: 10px; }
 .skills dt { font-weight: 700; }
 .skills dd { margin: 0; }
 
 /* ---------- controls and pop-up ---------- */
 
-dialog { width: min(540px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 28px; background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px #0007; overflow: auto; }
+dialog { width: min(540px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 36px; background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px #0007, inset -6px -8px 16px var(--dent-c), inset 5px 6px 12px var(--gloss-c); overflow: auto; }
 dialog::backdrop { background: #0b101a8c; }
 html:not(.still) dialog[open] { animation: pop .4s cubic-bezier(.2, 1.5, .4, 1); }
 html:not(.still) dialog[open]::backdrop { animation: dim .25s; }
@@ -144,7 +163,7 @@ html:not(.still) dialog.closing::backdrop { animation: dim .24s reverse forwards
 @keyframes dim { from { opacity: 0; } }
 .pop { padding: 30px; display: grid; gap: 16px; justify-items: start; }
 .pop h2 { font-size: 30px; }
-.pop strong { font: 800 22px/1.2 var(--head); padding: 14px 18px; border-radius: 16px; background: var(--btn); color: var(--btn-ink); }
+.pop strong { font: 800 22px/1.2 var(--head); padding: 14px 20px; border-radius: 22px; background: var(--btn); color: var(--btn-ink); box-shadow: var(--clay-btn); }
 
 /* ---------- plain pages: privacy, 404, moved ---------- */
 .page { max-width: 760px; margin: 0 auto; padding: 120px var(--edge) 100px; display: grid; gap: 18px; justify-items: start; }
@@ -154,7 +173,7 @@ html:not(.still) dialog.closing::backdrop { animation: dim .24s reverse forwards
 /* ---------- narrower windows: links move into a menu ---------- */
 @media (max-width: 1099px) {
   .js .btn.menu-btn { order: 1; display: inline-flex; min-height: 44px; padding: 0 18px; font-size: 15px; }
-  .js .site-nav { display: none; position: absolute; right: var(--edge); top: 60px; padding: 10px; border-radius: 22px; background: var(--panel); box-shadow: 0 14px 36px #00000033; }
+  .js .site-nav { display: none; position: absolute; right: var(--edge); top: 60px; padding: 10px; border-radius: 28px; background: var(--panel); box-shadow: var(--clay); }
   .js .site-nav.open { display: block; }
   .js .site-nav ul { display: grid; }
   .site-nav a { padding: 12px 20px; font-size: 16px; }
@@ -170,9 +189,13 @@ html:not(.still) dialog.closing::backdrop { animation: dim .24s reverse forwards
   .col { width: 100%; gap: 14px; }
   html.guide .home section { padding-top: 52svh; min-height: 100svh; }
   html.guide:not(.still) .home section { margin-bottom: 40vh; }
-  .home section:not(.walk) .col { padding: 24px 20px; border-radius: 26px; background: var(--panel); box-shadow: 0 14px 36px #00000026; }
-  .metrics div { grid-template-columns: 7.2em 1fr; }
-  .card { background: transparent; box-shadow: none; border: 2px solid var(--line); }
+  .home section:not(.walk) .col { padding: 26px 18px; border-radius: 34px; background: var(--panel); box-shadow: var(--clay); }
+  .metrics div { grid-template-columns: 7.2em 1fr; padding: 11px 16px; }
+  /* inside a phone panel the tiles are tinted, so they still stand out */
+  .metrics div, .card, .skills, .col > .paper { background: var(--tile); box-shadow: var(--clay-sm); }
+  .col > .paper, .skills { padding: 16px; border-radius: 22px; }
+  .card:hover, .card:focus-within { box-shadow: var(--clay-sm); }
+  .chips li { background: var(--panel); }
   .sheet { padding: 18px; gap: 8px; }
   .steps li { font-size: 15px; padding-block: 5px; line-height: 1.3; }
   html.guide:not(.still) .home .walk { min-height: 320vh; padding: 0 14px; }
@@ -188,8 +211,14 @@ html:not(.still) dialog.closing::backdrop { animation: dim .24s reverse forwards
   html:not(.js) { scroll-behavior: auto; }
   html.still .btn, html.still .card { transition: none; }
 }
+/* high-contrast modes drop shadows and fills: give every clay surface an edge */
+@media (forced-colors: active) {
+  .btn, .theme-btn, .card, .paper, .sheet, .skills, .metrics div, .chips li, .pop strong, .site-nav a[aria-current], .steps li.on, #say, dialog, .home .col { border: 2px solid; }
+}
 @media print {
   #stage, #say, .bar-label, .site-header { display: none !important; }
   .home section { min-height: 0 !important; margin: 0 !important; padding: 12px 0 !important; }
   .col { width: 100% !important; position: static !important; min-height: 0 !important; }
+  .home * { box-shadow: none !important; }
+  .card, .paper, .sheet, .skills, .metrics div, .btn { border: 1px solid; }
 }
