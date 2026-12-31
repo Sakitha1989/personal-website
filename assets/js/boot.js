@@ -4,8 +4,7 @@
   var root = document.documentElement;
   function saved(key) { try { return localStorage.getItem('site-' + key); } catch (e) { return null; } }
   function media(q) { return window.matchMedia && matchMedia(q).matches; }
-  var theme = saved('theme');
-  root.setAttribute('data-theme', theme === 'dark' || theme === 'light' ? theme : media('(prefers-color-scheme: dark)') ? 'dark' : 'light');
+  root.setAttribute('data-theme', saved('theme') === 'dark' ? 'dark' : 'light'); // light unless this visitor chose dark
   root.classList.add('js');
   if (media('(prefers-reduced-motion: reduce)')) root.classList.add('still');
   if (root.hasAttribute('data-guide') && !(navigator.connection && navigator.connection.saveData)) {
