@@ -24,11 +24,6 @@
   press(dark, root.getAttribute('data-theme') === 'dark');
   if (dark) dark.onclick = function () { var t = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; save('theme', t); setTheme(t); };
   if (window.matchMedia) matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', function (e) { setMotion(!e.matches); });
-  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-    var kept = null; try { kept = localStorage.getItem('site-theme'); } catch (x) { /* private window */ }
-    if (!kept) setTheme(e.matches ? 'dark' : 'light');
-  });
-
   /* ---------- menu and the current section ---------- */
   var nav = $('.site-nav'), menu = $('.menu-btn');
   function openMenu(on) { nav.classList.toggle('open', on); menu.setAttribute('aria-expanded', String(on)); }

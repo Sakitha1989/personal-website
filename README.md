@@ -1,5 +1,5 @@
 Purpose: Sakitha Ariyarathne's research portfolio website: data science work, academic research, publications and personal software projects, hosted on GitHub Pages.
-Status: Trial of a soft clay look on this branch, not published; Podda the elephant still guides visitors.
+Status: Soft clay look is live; light mode by default is on a branch, not yet published.
 
 # Personal website
 
@@ -29,6 +29,7 @@ three.js 0.159 is loaded from jsDelivr with a fixed fingerprint. 0.160 drops the
 
 - `data-guide` on `<html>` names the character. `STOP` in `guide.js` has one stop per section id, in page order.
 - **Another guide** (a seasonal one, say) is a new `guide-<name>.js`, its colours in `site.css`, a still picture `assets/images/guide-<name>.webp`, and its name in `data-guide` and in the picture's address.
+- **Light or dark**: every visitor starts in light, whatever the device is set to. The button in the top bar switches, and that choice is remembered in the browser.
 - **Motion off** (the system's reduced-motion setting): the guide stands at each stop and nothing moves.
 - **No 3D** (old device, data saver, or the library does not load): the still picture and the plain page.
 - **Slow device**: fewer pixels, then no shadows.
